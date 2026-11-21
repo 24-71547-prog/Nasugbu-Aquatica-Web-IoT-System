@@ -83,7 +83,7 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
                             <span class="reading-status status-good"><span></span> Normal</span>
                         </div>
                         <p class="monitor-label">Humidity</p>
-                        <div class="reading-value">62 <span>%</span></div>
+                        <div class="reading-value"><span id="humidity-reading">--</span> <span>%</span></div>
                         <p class="reading-description">Air humidity near the aquarium</p>
                         <div class="measurement-note"><span class="measurement-note-icon" aria-hidden="true">&#9678;</span><span><small>Reading
                                     type</small><strong>Ambient air</strong></span></div>
@@ -97,15 +97,77 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
                             <span class="reading-status status-good"><span></span> Normal</span>
                         </div>
                         <p class="monitor-label">Water temperature</p>
-                        <div class="reading-value">26.4 <span>&#176;C</span></div>
+                        <div class="reading-value"><span id="temperature-reading">--</span> <span>&#176;C</span></div>
                         <p class="reading-description">Current aquarium temperature</p>
                         <div class="measurement-note"><span class="measurement-note-icon" aria-hidden="true">&#8596;</span><span><small>Example
                                     range</small><strong>24 &ndash; 28 &#176;C</strong></span></div>
                     </article>
                 </div>
             </section>
+
+            <section class="feeder-section" aria-labelledby="feeder-title">
+                <div class="feeder-heading">
+                    <div>
+                        <p class="welcome-label">AUTOMATIC FEEDING</p>
+                        <h2 id="feeder-title">Fish feeder</h2>
+                    </div>
+                    <span id="feeder-message" class="feeder-message" role="status" aria-live="polite"></span>
+                </div>
+
+                <div class="row g-3 g-xl-4">
+                    <div class="col-12 col-lg-6">
+                        <article class="monitor-card feeder-card h-100">
+                            <div class="monitor-top">
+                                <div class="monitor-icon feeder-icon" aria-hidden="true">&#128031;</div>
+                                <span id="feeder-status-pill" class="feeder-status status-ready"><span></span>Ready</span>
+                            </div>
+                            <p class="monitor-label">Feeder controller</p>
+                            <div class="feeder-summary">
+                                <div><small>Last fed</small><strong id="last-fed">No feeding yet</strong></div>
+                                <div><small>Next alarm</small><strong id="next-feed">No alarm</strong></div>
+                            </div>
+                            <div class="feeder-control">
+                                <button id="feed-now-button" type="button" class="btn feeder-button">Feed now</button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+                        <article class="monitor-card feeder-card h-100">
+                            <div class="monitor-top">
+                                <div>
+                                    <p class="monitor-label mb-1">Daily alarms</p>
+                                    <h3 class="feeder-card-title">Feeding schedule</h3>
+                                </div>
+                                <div class="monitor-icon feeder-icon" aria-hidden="true">&#9200;</div>
+                            </div>
+                            <form id="alarm-form" class="alarm-form">
+                                <div>
+                                    <label for="alarm-time">Time</label>
+                                    <input id="alarm-time" name="feed_time" type="time" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn feeder-button">Add alarm</button>
+                            </form>
+                            <div id="alarm-list" class="alarm-list" aria-live="polite"></div>
+                        </article>
+                    </div>
+
+                    <div class="col-12">
+                        <article class="monitor-card history-card">
+                            <div class="monitor-top">
+                                <div>
+                                    <p class="monitor-label mb-1">Activity</p>
+                                    <h3 class="feeder-card-title">Feeding history</h3>
+                                </div>
+                            </div>
+                            <div id="feeder-history" class="history-list" aria-live="polite"></div>
+                        </article>
+                    </div>
+                </div>
+            </section>
         </main>
     </div>
 <?php require 'manage-accounts.php'; ?>
+<script src="../js/feeder.js?v=20261121"></script>
 </body>
 </html>
