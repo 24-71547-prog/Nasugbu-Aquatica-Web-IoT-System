@@ -84,12 +84,77 @@
 }
 
 .device-status {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
     padding: 9px 12px;
     border: 1px solid #d5ece2;
     border-radius: 20px;
     background: #fff;
     color: #43856e;
     font-size: 12px;
+}
+
+.device-status > span {
+    flex: 0 0 8px;
+}
+
+.device-status strong {
+    font-weight: 600;
+}
+
+.device-status small {
+    color: #71878b;
+    font-size: 10px;
+}
+
+.device-status.status-offline {
+    border-color: #e2e8e8;
+    color: #71878b;
+}
+
+.device-status.status-offline > span {
+    background: #91a7aa;
+}
+
+.reading-status.status-warning { background: #fff4d9; color: #a87516; }
+.reading-status.status-danger { background: #fff0ef; color: #b8615b; }
+.reading-status.status-offline { background: #edf1f1; color: #71878b; }
+.reading-status.status-warning span { background: #d29d2f; }
+.reading-status.status-danger span { background: #c65e58; }
+.reading-status.status-offline span { background: #91a7aa; }
+
+.ph-scale {
+    margin-top: 2px;
+}
+
+.ph-scale-track {
+    height: 7px;
+    position: relative;
+    border-radius: 6px;
+    background: linear-gradient(to right, #d97a70 0%, #e8ba63 35%, #54b58a 46%, #54b58a 57%, #e8ba63 68%, #d97a70 100%);
+}
+
+#ph-marker {
+    width: 13px;
+    height: 13px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #23434a;
+    box-shadow: 0 0 0 1px rgba(35, 67, 74, .25);
+    transform: translate(-50%, -50%);
+    transition: left 350ms ease;
+}
+
+.ph-scale-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    color: #91a7aa;
+    font-size: 10px;
 }
 
 .monitoring-cards {
@@ -288,5 +353,244 @@
     .device-location {
         padding: 7px 9px;
         font-size: 10px;
+    }
+}
+
+.feeder-section {
+    margin-top: 30px;
+    padding-bottom: 32px;
+}
+
+.feeder-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.feeder-heading h2 {
+    margin: 0;
+    color: #23434a;
+    font-size: 22px;
+}
+
+.feeder-message {
+    min-height: 20px;
+    color: #71878b;
+    font-size: 12px;
+}
+
+.feeder-card {
+    min-height: 0;
+    padding: 23px;
+}
+
+.feeder-icon {
+    font-size: 22px;
+}
+
+.feeder-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.feeder-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-ready { background: #e3f7ef; color: #218c68; }
+.status-waiting { background: #fff4d9; color: #a87516; }
+.status-feeding { background: #e5f3fb; color: #327fa8; }
+.status-offline { background: #edf1f1; color: #71878b; }
+.status-feeding span { animation: feeder-pulse 1s ease-in-out infinite; }
+
+@keyframes feeder-pulse {
+    50% { opacity: .3; transform: scale(.65); }
+}
+
+.feeder-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0 20px;
+}
+
+.feeder-summary div {
+    padding: 11px 12px;
+    border: 1px solid #e8f0f0;
+    border-radius: 9px;
+    background: #f8fbfb;
+}
+
+.feeder-summary small,
+.feeder-summary strong {
+    display: block;
+}
+
+.feeder-summary small,
+.alarm-form label,
+.feeder-control label {
+    margin-bottom: 5px;
+    color: #91a7aa;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.feeder-summary strong {
+    color: #38575c;
+    font-size: 13px;
+}
+
+.feeder-control,
+.alarm-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    align-items: end;
+}
+
+.feeder-control label,
+.alarm-form label {
+    display: block;
+}
+
+.alarm-form .form-control,
+.alarm-form .form-control {
+    min-height: 42px;
+    border-color: #dceced;
+    color: #38575c;
+    font-size: 13px;
+}
+
+.feeder-button {
+    grid-column: 1 / -1;
+    min-height: 44px;
+    border: 0;
+    border-radius: 9px;
+    background: #168d91;
+    color: #fff;
+    font-weight: 600;
+}
+
+.feeder-button:hover,
+.feeder-button:focus {
+    background: #11777b;
+    color: #fff;
+}
+
+.feeder-button:disabled {
+    background: #aac3c4;
+    color: #fff;
+}
+
+.feeder-card-title {
+    margin: 0;
+    color: #23434a;
+    font-size: 17px;
+}
+
+.alarm-form {
+    grid-template-columns: 1fr auto;
+    margin: 2px 0 15px;
+}
+
+.alarm-form .feeder-button {
+    grid-column: auto;
+}
+
+.alarm-list,
+.history-list {
+    display: grid;
+    gap: 8px;
+}
+
+.alarm-row,
+.history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid #edf3f3;
+}
+
+.alarm-info strong,
+.history-info strong {
+    display: block;
+    color: #38575c;
+    font-size: 13px;
+}
+
+.alarm-info small,
+.history-info small {
+    color: #91a7aa;
+    font-size: 11px;
+}
+
+.alarm-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alarm-delete {
+    padding: 3px 7px;
+    border: 0;
+    border-radius: 6px;
+    background: #fff0ef;
+    color: #b8615b;
+    font-size: 11px;
+}
+
+.empty-feeder {
+    padding: 12px 0 2px;
+    color: #91a7aa;
+    font-size: 12px;
+}
+
+.source-badge,
+.history-status {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 4px 7px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.source-badge { background: #e8f7f8; color: #168d91; }
+.history-status { background: #e3f7ef; color: #218c68; }
+.history-status.status-missed { background: #fff0ef; color: #b8615b; }
+.history-status.status-waiting { background: #fff4d9; color: #a87516; }
+
+@media (max-width: 767px) {
+    .feeder-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .alarm-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .alarm-form .feeder-button {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 420px) {
+    .feeder-summary,
+    .feeder-control,
+    .alarm-form {
+        grid-template-columns: 1fr;
     }
 }
