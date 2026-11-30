@@ -57,7 +57,7 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
                     <h1>Water monitoring</h1>
                     <p class="page-subtitle">Current water and room measurements.</p>
                 </div>
-                <div class="device-status"><span></span> Sample readings</div>
+                <div class="device-status status-offline" id="device-status"><span aria-hidden="true"></span><strong>Device offline</strong><small id="device-updated">Updated --:--:--</small></div>
             </header>
 
             <section class="row g-3 g-xl-4 monitoring-cards" aria-label="Water and room measurements">
@@ -65,11 +65,15 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
                     <article class="monitor-card ph-card card border-0 h-100">
                         <div class="monitor-top">
                             <div class="monitor-icon" aria-hidden="true">pH</div>
-                            <span class="reading-status status-good"><span></span> Normal</span>
+                            <span class="reading-status status-offline" id="ph-status"><span></span> No data</span>
                         </div>
                         <p class="monitor-label">Water pH</p>
-                        <div class="reading-value">7.2 <span>pH</span></div>
+                        <div class="reading-value"><span id="ph-value">No data</span> <span>pH</span></div>
                         <p class="reading-description">Water acidity level</p>
+                        <div class="ph-scale" aria-label="pH scale from 0 to 14">
+                            <div class="ph-scale-track"><span id="ph-marker"></span></div>
+                            <div class="ph-scale-labels"><span>0</span><span>7</span><span>14</span></div>
+                        </div>
                         <div class="measurement-note"><span class="measurement-note-icon"
                                 aria-hidden="true">&#8596;</span><span><small>Reference range</small><strong>6.5 &ndash; 8.0 pH</strong></span>
                         </div>
@@ -80,7 +84,7 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
                     <article class="monitor-card humidity-card card border-0 h-100">
                         <div class="monitor-top">
                             <div class="monitor-icon" aria-hidden="true">%</div>
-                            <span class="reading-status status-good"><span></span> Normal</span>
+                            <span class="reading-status status-good" id="humidity-status"><span></span> Normal</span>
                         </div>
                         <p class="monitor-label">Humidity</p>
                         <div class="reading-value"><span id="humidity-reading">--</span> <span>%</span></div>
@@ -94,7 +98,7 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
                     <article class="monitor-card temperature-card card border-0 h-100">
                         <div class="monitor-top">
                             <div class="monitor-icon" aria-hidden="true">&#176;C</div>
-                            <span class="reading-status status-good"><span></span> Normal</span>
+                            <span class="reading-status status-good" id="temperature-status"><span></span> Normal</span>
                         </div>
                         <p class="monitor-label">Water temperature</p>
                         <div class="reading-value"><span id="temperature-reading">--</span> <span>&#176;C</span></div>
@@ -168,6 +172,6 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
         </main>
     </div>
 <?php require 'manage-accounts.php'; ?>
-<script src="../js/feeder.js?v=20261121"></script>
+<script src="../js/feeder.js?v=20261130"></script>
 </body>
 </html>

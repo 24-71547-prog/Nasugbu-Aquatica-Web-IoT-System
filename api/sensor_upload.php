@@ -3,32 +3,43 @@ require_once __DIR__ . '/config.php';
 require_api_key();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    json_response(array('ok' => false, 'error' => 'POST required'), 405);
+    http_response_code(405);
+    exit('POST required');
 }
 
-$payload = array();
-$contentType = isset($_SERVER['CONTENT_TYPE']) ? (string) $_SERVER['CONTENT_TYPE'] : '';
-if (stripos($contentType, 'application/json') !== false) {
-    $payload = json_decode(file_get_contents('php://input'), true);
-    if (!is_array($payload)) {
-        $payload = array();
-    }
-} else {
-    $payload = $_POST;
+$fields = array(
+    'temperature' => array(-10, 80),
+    'humidity' => array(0, 100),
+    'ph' => array(0, 14),
+);
+$values = array();
+
+foreach ($fields as $name => $range) {
+    $value = isset($_POST[$name]) && $_POST[$name] !== ''
+        ? filter_var($_POST[$name], FILTER_VALIDATE_FLOAT)
+        : false;
+    $values[$name] = $value !== false && is_finite((float) $value) &&
+        $value >= $range[0] && $value <= $range[1]
+        ? (float) $value
+        : null;
 }
 
-$temperature = isset($payload['temperature']) ? filter_var($payload['temperature'], FILTER_VALIDATE_FLOAT) :
-    (isset($payload['temp']) ? filter_var($payload['temp'], FILTER_VALIDATE_FLOAT) : false);
-$humidity = isset($payload['humidity']) ? filter_var($payload['humidity'], FILTER_VALIDATE_FLOAT) :
-    (isset($payload['hum']) ? filter_var($payload['hum'], FILTER_VALIDATE_FLOAT) : false);
-
-if ($temperature === false || $humidity === false) {
-    json_response(array('ok' => false, 'error' => 'temperature and humidity are required'), 400);
+if ($values['temperature'] === null && $values['humidity'] === null && $values['ph'] === null) {
+    http_response_code(400);
+    exit('No valid sensor values');
 }
 
 $insert = $pdo->prepare(
-    'INSERT INTO sensor_readings (temperature, humidity) VALUES (?, ?)'
+    'INSERT INTO sensor_readings (temperature, humidity, ph) VALUES (?, ?, ?)'
 );
-$insert->execute(array((float) $temperature, (float) $humidity));
+$insert->execute(array($values['temperature'], $values['humidity'], $values['ph']));
 
-json_response(array('ok' => true));
+if (random_int(1, 1000) === 1) {
+    $cleanup = $pdo->prepare(
+        'DELETE FROM sensor_readings WHERE created_at < DATE_SUB(NOW(), INTERVAL 7 DAY)'
+    );
+    $cleanup->execute();
+}
+
+header('Content-Type: text/plain; charset=utf-8');
+echo 'OK';
